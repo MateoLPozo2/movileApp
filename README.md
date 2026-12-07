@@ -10,7 +10,7 @@ App móvil Android en .NET MAUI (.NET 10) que implementa un **Maestro-Detalle** 
 | Carpeta | Contenido |
 |---|---|
 | `MaestroDetalle/Models` | `Categoria` (maestro) y `Producto` (detalle, FK `CategoriaId`) |
-| `MaestroDetalle/Data` | `AppDatabase`: conexión `sqlite-net-pcl`, CRUD, cascada y datos iniciales |
+| `MaestroDetalle/Data` | `Database`: conexión `sqlite-net-pcl`, esquema versionado (`PRAGMA user_version`) y datos iniciales · `CategoriaRepository` y `ProductoRepository`: CRUD por entidad, cascada y conteo con `GROUP BY` |
 | `MaestroDetalle/Views` | `CategoriasPage`, `CategoriaFormPage`, `ProductosPage`, `ProductoFormPage` |
 
 La base se crea en `FileSystem.AppDataDirectory/maestrodetalle.db3`.
@@ -22,6 +22,7 @@ La base se crea en `FileSystem.AppDataDirectory/maestrodetalle.db3`.
 3. Maestro: listado y CRUD de categorías
 4. Detalle: productos por categoría, CRUD y totales
 5. Ajustes finales y documentación
+6. Repositorio por entidad, esquema versionado y conteo con GROUP BY
 
 ## Ejecutar
 

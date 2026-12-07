@@ -6,13 +6,13 @@ namespace MaestroDetalle.Views;
 
 public partial class ProductoFormPage : ContentPage
 {
-    private readonly AppDatabase _db;
+    private readonly ProductoRepository _productos;
     private readonly Producto _prod;
 
-    public ProductoFormPage(AppDatabase db, Categoria cat, Producto? prod)
+    public ProductoFormPage(ProductoRepository productos, Categoria cat, Producto? prod)
     {
         InitializeComponent();
-        _db = db;
+        _productos = productos;
         _prod = prod ?? new Producto { CategoriaId = cat.Id };
         Title = prod is null ? "Nuevo producto" : "Editar producto";
         CategoriaLabel.Text = $"Categoría: {cat.Nombre}";
@@ -46,7 +46,7 @@ public partial class ProductoFormPage : ContentPage
         _prod.Nombre = nombre;
         _prod.Precio = precio;
         _prod.Stock = stock;
-        await _db.SaveProductoAsync(_prod);
+        await _productos.SaveAsync(_prod);
         await Navigation.PopAsync();
     }
 
@@ -54,7 +54,7 @@ public partial class ProductoFormPage : ContentPage
     {
         if (!await DisplayAlertAsync("Eliminar", $"¿Eliminar “{_prod.Nombre}”?", "Eliminar", "Cancelar"))
             return;
-        await _db.DeleteProductoAsync(_prod);
+        await _productos.DeleteAsync(_prod);
         await Navigation.PopAsync();
     }
 }

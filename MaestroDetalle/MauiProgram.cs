@@ -15,7 +15,10 @@ public static class MauiProgram
 				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
 			});
 
-builder.Services.AddSingleton<Data.AppDatabase>();
+		// Datos: una conexión compartida + un repositorio por entidad
+		builder.Services.AddSingleton<Data.Database>();
+		builder.Services.AddSingleton<Data.CategoriaRepository>();
+		builder.Services.AddSingleton<Data.ProductoRepository>();
 		builder.Services.AddTransient<Views.CategoriasPage>();
 
 #if DEBUG

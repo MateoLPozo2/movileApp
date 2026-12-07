@@ -5,34 +5,36 @@ namespace MaestroDetalle.Views;
 
 public partial class CategoriasPage : ContentPage
 {
-    private readonly AppDatabase _db;
+    private readonly CategoriaRepository _categorias;
+    private readonly ProductoRepository _productos;
 
-    public CategoriasPage(AppDatabase db)
+    public CategoriasPage(CategoriaRepository categorias, ProductoRepository productos)
     {
         InitializeComponent();
-        _db = db;
+        _categorias = categorias;
+        _productos = productos;
     }
 
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-        Lista.ItemsSource = await _db.GetCategoriasAsync();
+        Lista.ItemsSource = await _categorias.GetAllAsync();
     }
 
     private async void OnSeleccion(object? sender, SelectionChangedEventArgs e)
     {
         if (e.CurrentSelection.FirstOrDefault() is not Categoria c) return;
         Lista.SelectedItem = null;
-        await Navigation.PushAsync(new ProductosPage(_db, c));
+        await Navigation.PushAsync(new ProductosPage(_categorias, _productos, c));
     }
 
     private async void OnNuevaClicked(object? sender, EventArgs e) =>
-        await Navigation.PushAsync(new CategoriaFormPage(_db, null));
+        await Navigation.PushAsync(new CategoriaFormPage(_categorias, null));
 
     private async void OnEditar(object? sender, EventArgs e)
     {
         if ((sender as BindableObject)?.BindingContext is Categoria c)
-            await Navigation.PushAsync(new CategoriaFormPage(_db, c));
+            await Navigation.PushAsync(new CategoriaFormPage(_categorias, c));
     }
 
     private async void OnEliminar(object? sender, EventArgs e)
@@ -41,7 +43,7 @@ public partial class CategoriasPage : ContentPage
         var ok = await DisplayAlertAsync("Eliminar categoría",
             $"¿Eliminar “{c.Nombre}” y sus {c.TotalProductos} producto(s)?", "Eliminar", "Cancelar");
         if (!ok) return;
-        await _db.DeleteCategoriaAsync(c);
-        Lista.ItemsSource = await _db.GetCategoriasAsync();
+        await _categorias.DeleteAsync(c);
+        Lista.ItemsSource = await _categorias.GetAllAsync();
     }
 }

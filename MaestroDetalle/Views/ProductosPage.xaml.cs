@@ -5,13 +5,15 @@ namespace MaestroDetalle.Views;
 
 public partial class ProductosPage : ContentPage
 {
-    private readonly AppDatabase _db;
+    private readonly CategoriaRepository _categorias;
+    private readonly ProductoRepository _productos;
     private readonly Categoria _cat;
 
-    public ProductosPage(AppDatabase db, Categoria cat)
+    public ProductosPage(CategoriaRepository categorias, ProductoRepository productos, Categoria cat)
     {
         InitializeComponent();
-        _db = db;
+        _categorias = categorias;
+        _productos = productos;
         _cat = cat;
     }
 
@@ -27,7 +29,7 @@ public partial class ProductosPage : ContentPage
         DescLabel.Text = _cat.Descripcion;
         DescLabel.IsVisible = !string.IsNullOrWhiteSpace(_cat.Descripcion);
 
-        var productos = await _db.GetProductosAsync(_cat.Id);
+        var productos = await _productos.GetByCategoriaAsync(_cat.Id);
         Lista.ItemsSource = productos;
         ConteoLabel.Text = $"{productos.Count} producto(s) · {productos.Sum(p => p.Stock)} unidades";
         TotalLabel.Text = $"Inventario: $ {productos.Sum(p => p.Subtotal):N2}";
@@ -37,21 +39,21 @@ public partial class ProductosPage : ContentPage
     {
         if (e.CurrentSelection.FirstOrDefault() is not Producto p) return;
         Lista.SelectedItem = null;
-        await Navigation.PushAsync(new ProductoFormPage(_db, _cat, p));
+        await Navigation.PushAsync(new ProductoFormPage(_productos, _cat, p));
     }
 
     private async void OnNuevoClicked(object? sender, EventArgs e) =>
-        await Navigation.PushAsync(new ProductoFormPage(_db, _cat, null));
+        await Navigation.PushAsync(new ProductoFormPage(_productos, _cat, null));
 
     private async void OnEditarCategoria(object? sender, EventArgs e) =>
-        await Navigation.PushAsync(new CategoriaFormPage(_db, _cat));
+        await Navigation.PushAsync(new CategoriaFormPage(_categorias, _cat));
 
     private async void OnEliminar(object? sender, EventArgs e)
     {
         if ((sender as BindableObject)?.BindingContext is not Producto p) return;
         if (!await DisplayAlertAsync("Eliminar producto", $"¿Eliminar “{p.Nombre}”?", "Eliminar", "Cancelar"))
             return;
-        await _db.DeleteProductoAsync(p);
+        await _productos.DeleteAsync(p);
         await RecargarAsync();
     }
 }

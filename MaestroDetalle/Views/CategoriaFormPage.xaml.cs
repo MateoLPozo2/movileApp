@@ -5,13 +5,13 @@ namespace MaestroDetalle.Views;
 
 public partial class CategoriaFormPage : ContentPage
 {
-    private readonly AppDatabase _db;
+    private readonly CategoriaRepository _categorias;
     private readonly Categoria _cat;
 
-    public CategoriaFormPage(AppDatabase db, Categoria? cat)
+    public CategoriaFormPage(CategoriaRepository categorias, Categoria? cat)
     {
         InitializeComponent();
-        _db = db;
+        _categorias = categorias;
         _cat = cat ?? new Categoria();
         Title = cat is null ? "Nueva categoría" : "Editar categoría";
         NombreEntry.Text = _cat.Nombre;
@@ -29,7 +29,7 @@ public partial class CategoriaFormPage : ContentPage
         }
         _cat.Nombre = nombre;
         _cat.Descripcion = DescEditor.Text?.Trim() ?? string.Empty;
-        await _db.SaveCategoriaAsync(_cat);
+        await _categorias.SaveAsync(_cat);
         await Navigation.PopAsync();
     }
 
@@ -37,7 +37,7 @@ public partial class CategoriaFormPage : ContentPage
     {
         if (!await DisplayAlertAsync("Eliminar", $"¿Eliminar “{_cat.Nombre}” y todos sus productos?", "Eliminar", "Cancelar"))
             return;
-        await _db.DeleteCategoriaAsync(_cat);
+        await _categorias.DeleteAsync(_cat);
         await Navigation.PopToRootAsync();
     }
 }
