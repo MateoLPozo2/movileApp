@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:m="clr-namespace:MaestroDetalle.Models"
+             x:Class="MaestroDetalle.Views.CategoriasPage"
+             Title="Categorías (Maestro)">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="+ Nueva" Clicked="OnNuevaClicked" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,*" Padding="16,12,16,0" RowSpacing="10">
+        <Label Text="Toca una categoría para ver su detalle de productos. Desliza a la izquierda para editar o eliminar."
+               FontSize="13" TextColor="{StaticResource Gray500}" />
+
+        <CollectionView x:Name="Lista" Grid.Row="1" SelectionMode="Single"
+                        SelectionChanged="OnSeleccion" x:DataType="m:Categoria">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.EmptyView>
+                <Label Text="No hay categorías. Pulsa “+ Nueva”." HorizontalOptions="Center" Margin="0,40" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="m:Categoria">
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="Editar" BackgroundColor="#2B7BD4" Invoked="OnEditar" />
+                                <SwipeItem Text="Eliminar" BackgroundColor="#D43B2B" Invoked="OnEliminar" />
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+                        <Border StrokeShape="RoundRectangle 12" Stroke="{StaticResource Gray200}"
+                                BackgroundColor="{AppThemeBinding Light=White, Dark={StaticResource Gray900}}" Padding="14">
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                                <Label Text="{Binding Nombre}" FontSize="18" FontAttributes="Bold" />
+                                <Label Grid.Row="1" Text="{Binding Descripcion}" FontSize="13"
+                                       TextColor="{StaticResource Gray500}" />
+                                <Border Grid.Column="1" Grid.RowSpan="2" VerticalOptions="Center"
+                                        StrokeShape="RoundRectangle 10" StrokeThickness="0"
+                                        BackgroundColor="{StaticResource Primary}" Padding="10,4">
+                                    <Label Text="{Binding Resumen}" TextColor="White" FontSize="12" />
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

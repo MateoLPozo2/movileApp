@@ -16,6 +16,7 @@ public static class MauiProgram
 			});
 
 builder.Services.AddSingleton<Data.AppDatabase>();
+		builder.Services.AddTransient<Views.CategoriasPage>();
 
 #if DEBUG
 		builder.Logging.AddDebug();
