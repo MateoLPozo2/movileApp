@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:m="clr-namespace:MaestroDetalle.Models"
+             x:Class="MaestroDetalle.Views.ProductosPage"
+             Title="Productos (Detalle)">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Editar cat." Clicked="OnEditarCategoria" />
+        <ToolbarItem Text="+ Producto" Clicked="OnNuevoClicked" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="16,12,16,12" RowSpacing="12">
+
+        <!-- Cabecera: datos del MAESTRO -->
+        <Border StrokeShape="RoundRectangle 12" StrokeThickness="0"
+                BackgroundColor="{StaticResource Primary}" Padding="16">
+            <VerticalStackLayout Spacing="2">
+                <Label Text="CATEGORÍA" FontSize="11" TextColor="#D8CCFF" />
+                <Label x:Name="NombreLabel" FontSize="22" FontAttributes="Bold" TextColor="White" />
+                <Label x:Name="DescLabel" FontSize="13" TextColor="#EEE8FF" />
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Lista: registros DETALLE -->
+        <CollectionView x:Name="Lista" Grid.Row="1" SelectionMode="Single"
+                        SelectionChanged="OnSeleccion" x:DataType="m:Producto">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="8" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.EmptyView>
+                <Label Text="Esta categoría aún no tiene productos." HorizontalOptions="Center" Margin="0,40" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="m:Producto">
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="Eliminar" BackgroundColor="#D43B2B" Invoked="OnEliminar" />
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+                        <Border StrokeShape="RoundRectangle 10" Stroke="{StaticResource Gray200}"
+                                BackgroundColor="{AppThemeBinding Light=White, Dark={StaticResource Gray900}}" Padding="14,10">
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                                <Label Text="{Binding Nombre}" FontSize="16" FontAttributes="Bold" />
+                                <Label Grid.Row="1" Text="{Binding StockTexto}" FontSize="13"
+                                       TextColor="{StaticResource Gray500}" />
+                                <Label Grid.Column="1" Grid.RowSpan="2" Text="{Binding PrecioTexto}"
+                                       FontSize="16" VerticalOptions="Center" TextColor="{StaticResource Primary}" />
+                            </Grid>
+                        </Border>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Pie: totales del detalle -->
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto">
+            <Label x:Name="ConteoLabel" FontSize="14" VerticalOptions="Center" />
+            <Label x:Name="TotalLabel" Grid.Column="1" FontSize="16" FontAttributes="Bold" />
+        </Grid>
+    </Grid>
+</ContentPage>

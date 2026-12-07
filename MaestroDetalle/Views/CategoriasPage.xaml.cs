@@ -23,7 +23,7 @@ public partial class CategoriasPage : ContentPage
     {
         if (e.CurrentSelection.FirstOrDefault() is not Categoria c) return;
         Lista.SelectedItem = null;
-        await Navigation.PushAsync(new CategoriaFormPage(_db, c));
+        await Navigation.PushAsync(new ProductosPage(_db, c));
     }
 
     private async void OnNuevaClicked(object? sender, EventArgs e) =>
